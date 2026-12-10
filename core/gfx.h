@@ -51,8 +51,15 @@ public:
     // Retro seven-segment digit (0-9, or -1 for blank). Unlit segments drawn in `off`.
     void seg7(int x, int y, int w, int h, int t, int digit, uint16_t on, uint16_t off);
 
+    // Polyline through n points (closed joins last to first).
+    void poly(const int* xs, const int* ys, int n, uint16_t c, bool closed = true);
+
     // Multiply every pixel by level/255 (used for headlight dimming).
     void dim(uint8_t level);
 };
+
+// Rotate n points (x right, y UP, in a local frame) by deg counter-clockwise
+// and place them at screen position (ox, oy). Output is screen coords (y down).
+void rotatePts(const float (*pts)[2], int n, float ox, float oy, float deg, int* xs, int* ys);
 
 }  // namespace oc

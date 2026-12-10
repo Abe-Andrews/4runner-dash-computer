@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parts for your 4Runner dash screen</title>
+<meta name="claude:search" content="A friendly, plain-English shopping list of parts for a homemade dash screen that replaces the clock in a 1996-2002 Toyota 4Runner. Each item says what it does, how many to get, the price, and has a Buy button. Items can be ticked off as they are ordered. Like a checklist or parts order sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, plain, a note from a buddy, not a spec sheet
+   IDEA: a parts order checklist you tick off, like a hardware-store list
+   PICTURE: big total up top + the screen sketch showing what it all becomes
+   COLOUR and TYPE: white, ink, sky blue #2b8fe0 (Bailey's tag) leading, orange for "do this first"; Outfit + Inter
+   LAYOUT: blue band with total, then one calm column of checklist rows */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0d1724);--ink:light-dark(#13202f,#e8eef5);--soft:light-dark(#5a6878,#9fb0c2);
+  --line:light-dark(#e3e8ee,#22344a);--card:light-dark(#f5f8fb,#132236);
+  --blue:#2b8fe0;--blueInk:#ffffff;--orange:#ff7a1a;--chip:light-dark(#e8f3fc,#16324d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Outfit,system-ui,sans-serif}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+header{background:var(--blue);color:var(--blueInk)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 14px;text-wrap:balance;font-weight:700}
+header p{margin:0 0 18px;max-width:52ch;opacity:.95}
+.totals{display:flex;flex-wrap:wrap;gap:12px}
+.tot{background:rgba(255,255,255,.16);border-radius:14px;padding:12px 16px}
+.tot b{display:block;font:700 30px/1.1 Outfit,sans-serif;white-space:nowrap}
+.tot span{font-size:14px;opacity:.9}
+.screen{width:100%;height:auto;display:block}
+.first{background:var(--card);border-left:6px solid var(--orange);border-radius:12px;padding:18px 20px;margin-bottom:34px}
+.first h2{margin:0 0 4px;font-size:21px}
+.first p{margin:0}
+h2.sec{font-size:26px;margin:38px 0 4px;line-height:1.15}
+.sub{color:var(--soft);margin:0 0 14px}
+ul.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li.item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
+li.item input{width:26px;height:26px;margin:2px 0 0;accent-color:var(--blue);cursor:pointer}
+li.item.got .what{text-decoration:line-through;color:var(--soft)}
+.what{font-weight:600;font-size:17px}
+.why{margin:2px 0 4px}
+.exact{font-size:13.5px;color:var(--soft)}
+.note{font-size:14px;color:light-dark(#b45309,#ffb168);margin-top:4px}
+.right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.price{font:600 18px/1.2 Outfit,sans-serif;white-space:nowrap}
+.qty{font-size:13.5px;color:var(--soft);white-space:nowrap}
+.buy{display:inline-block;background:var(--chip);color:light-dark(#0f5fa6,#8cc8ff);font-weight:600;font-size:14.5px;
+  text-decoration:none;border-radius:999px;padding:10px 16px;min-height:44px;line-height:24px;white-space:nowrap}
+.buy:hover,.buy:focus-visible{background:var(--blue);color:#fff;outline:none}
+.wait{background:var(--card);border-radius:12px;padding:18px 20px;margin-top:34px}
+.wait h2{margin:0 0 4px;font-size:21px}
+.wait p{margin:0}
+footer{color:var(--soft);font-size:14px;padding-top:0}
+@media(max-width:640px){
+  header .wrap{grid-template-columns:1fr}
+  .screen{max-width:340px}
+  li.item{grid-template-columns:36px minmax(0,1fr)}
+  .right{grid-column:2;flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap;text-align:left}
+}
+@media print{
+  header{background:none;color:#000;border-bottom:3px solid var(--blue)}
+  .tot{background:#eef5fc}
+  .buy{background:none;padding:0;min-height:0;color:#0f5fa6;text-decoration:underline}
+  li.item{break-inside:avoid}
+  :root{--bg:#fff;--ink:#13202f;--card:#f5f8fb;--line:#e3e8ee;--soft:#5a6878;--chip:#fff}
+}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Parts for your 4Runner dash screen</h1>
+      <p>This is everything we need to build the new screen that replaces the clock in your 4Runner, the one with the gauges, games and Bailey. Tick things off as you order them. Prices are what the stores showed in December 2026.</p>
+      <div class="totals">
+        <div class="tot"><b>about $270</b><span>to order now</span></div>
+        <div class="tot"><b>about $80</b><span>later, to install it</span></div>
+      </div>
+    </div>
+    <svg class="screen" viewBox="0 0 320 230" role="img" aria-label="Sketch of the finished dash screen showing the clock and a knob">
+      <rect x="6" y="10" width="250" height="196" rx="18" fill="#10223a"/>
+      <rect x="22" y="26" width="218" height="164" rx="6" fill="#050b14"/>
+      <text x="131" y="112" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="58" fill="#ff9a2e">3:42</text>
+      <text x="62" y="160" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" fill="#5fe07a">14.1V</text>
+      <text x="131" y="160" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" fill="#5fe07a">194°F</text>
+      <text x="200" y="160" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" fill="#6fd0ff">49°F</text>
+      <circle cx="286" cy="140" r="26" fill="#10223a"/>
+      <circle cx="286" cy="140" r="17" fill="#3a4c63"/>
+      <rect x="284" y="124" width="4" height="10" rx="2" fill="#e8eef5"/>
+      <text x="286" y="190" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#fff">knob</text>
+    </svg>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <div class="first">
+      <h2>Before buying anything: measure the clock</h2>
+      <p>Pop out the factory clock in the dash and measure the hole it sits in (width, height and how deep it goes). Send me the numbers. The screen below should fit, but if the hole is smaller there's a smaller one we can use instead.</p>
+    </div>
+
+    <h2 class="sec">Order now</h2>
+    <p class="sub">This is everything we need to build it and test it on a desk first.</p>
+    <ul class="list" id="now"></ul>
+    <p class="sub" style="margin-top:12px">Want to spend less to start? Skip the engine plug-in ($80) for now; we can add it later.</p>
+
+    <h2 class="sec">Later, when we put it in the truck</h2>
+    <p class="sub">No rush on these. They're for powering it safely from the truck and building the case.</p>
+    <ul class="list" id="later"></ul>
+
+    <div class="wait">
+      <h2>Don't buy yet: tire pressure sensors</h2>
+      <p>The little Bluetooth caps that screw onto the tire valves would let the screen show tire pressure. Only some brands work with our setup, so once it's running we'll test one and pick the right kind before spending $30–50.</p>
+    </div>
+  </div>
+</main>
+<footer class="band"><div class="wrap">Questions about any of these? Just text me. Your ticks are saved in this browser only.</div></footer>
+
+<script>
+{
+const NOW = [
+  {id:"screen", what:"The screen (the brains of the whole thing)", why:"A small computer with a built-in color screen. This becomes the new clock.", exact:"Waveshare ESP32-S3-LCD-2.8. Get the plain 2.8 inch one, not the \"2.8B\" or \"2.8C\".", qty:"1", price:"$20–26", links:[["The Pi Hut","https://thepihut.com/products/esp32-s3-development-board-with-2-8-ips-lcd-display-240-x-320"],["Waveshare","https://www.waveshare.com/esp32-s3-touch-lcd-2.8.htm"]]},
+  {id:"knob-part", what:"The knob's insides", why:"The part you turn and push to control everything.", exact:"Bourns PEC11R-4220K-S0024", qty:"2 (one spare)", price:"$4.40", links:[["DigiKey","https://www.digikey.com/en/products/detail/bourns-inc/PEC11R-4220K-S0024/6164059"]]},
+  {id:"knob-cap", what:"A metal knob cap", why:"The nice part your fingers actually touch. Pick any look you like.", exact:"Any aluminum knob for a 6 mm shaft, about 20 mm wide", qty:"1", price:"$8", links:[["Amazon","https://www.amazon.com/s?k=6mm+shaft+aluminum+knob"]]},
+  {id:"knob-wire", what:"Wire for the knob", why:"Runs from the knob to the screen so the knob can sit wherever is comfy.", exact:"5-wire cable, 22–24 AWG, about 5 feet", qty:"1", price:"$10", links:[["Amazon","https://www.amazon.com/s?k=22+awg+5+conductor+cable"]]},
+  {id:"gps", what:"GPS", why:"Knows where the truck is: speed, compass, altitude, and which states you've driven through.", exact:"SparkFun MAX-M10S GPS breakout", note:"It was on backorder when I checked, so order this one early.", qty:"1", price:"$46", links:[["SparkFun","https://www.sparkfun.com/sparkfun-gnss-receiver-breakout-max-m10s-qwiic.html"]]},
+  {id:"gps-ant", what:"GPS antenna", why:"A little magnetic puck that sits on the dash or roof so the GPS gets a good signal.", exact:"SparkFun GPS-14986 magnetic antenna, 3 m", qty:"1", price:"$15", links:[["SparkFun","https://www.sparkfun.com/gps-gnss-magnetic-mount-antenna-3m-sma.html"]]},
+  {id:"gps-adapter", what:"Antenna adapter cable", why:"Connects the antenna to the GPS.", exact:"SMA to u.FL adapter cable", qty:"1", price:"$5", links:[["SparkFun","https://www.sparkfun.com/search/results?term=u.fl+sma"]]},
+  {id:"tilt", what:"Tilt sensor", why:"Shows how far the truck is leaning on the trail, plus g-forces.", exact:"Adafruit LSM6DSOX (product 4438)", qty:"1", price:"$12", links:[["Adafruit","https://www.adafruit.com/products/4438"]]},
+  {id:"baro", what:"Air pressure sensor", why:"Gives altitude and a heads-up on weather changes.", exact:"Adafruit BMP390 (product 4816)", qty:"1", price:"$11", links:[["Adafruit","https://www.adafruit.com/product/4816"]]},
+  {id:"clock", what:"Clock chip", why:"Keeps the time right even when the truck's been off for weeks.", exact:"Adafruit DS3231 (product 5188)", qty:"1", price:"$14", links:[["Adafruit","https://www.adafruit.com/products/5188"]]},
+  {id:"coin", what:"Coin battery for the clock", why:"Doesn't come with the clock chip.", exact:"CR1220 coin cell", qty:"1", price:"$5", links:[["Amazon","https://www.amazon.com/s?k=CR1220+battery"]]},
+  {id:"cables", what:"Short plug-in cables", why:"Connect the sensors together. They just click in, no soldering.", exact:"STEMMA QT / Qwiic cables: four 100 mm ones, plus one with pins on the end", qty:"5", price:"about $6", links:[["Adafruit","https://www.adafruit.com/search?q=stemma+qt+cable"]]},
+  {id:"temp", what:"Temperature probes", why:"For outside temperature. Extras can go in the cab or a cooler.", exact:"DS18B20 waterproof probes", qty:"2 to 5", price:"$10", links:[["Adafruit (single)","https://www.adafruit.com/products/381"],["Amazon (5-pack)","https://www.amazon.com/s?k=DS18B20+waterproof+5+pack"]]},
+  {id:"obd", what:"Engine plug-in", why:"Plugs into the port under the dash and sends engine info to the screen wirelessly: temperatures, RPM, and what a check-engine light means.", exact:"OBDLink CX (works with your 4Runner's older engine computer)", qty:"1", price:"$80", links:[["OBDLink","https://scantool.net/obdlink-cx/"]]},
+  {id:"sd", what:"Memory card", why:"Saves trip logs. The \"high endurance\" kind survives a hot dash.", exact:"microSD, 16–32 GB, high endurance", qty:"1", price:"$10", links:[["Amazon","https://www.amazon.com/s?k=high+endurance+microsd+32gb"]]},
+  {id:"bread", what:"Test-wiring kit", why:"For hooking everything up on a desk before it goes in the truck.", exact:"Breadboard + jumper wire kit", qty:"1", price:"$10", links:[["Amazon","https://www.amazon.com/s?k=breadboard+jumper+wire+kit"]]},
+];
+const LATER = [
+  {id:"power", what:"Power converter", why:"Turns the truck's 12 volts into the gentle 5 volts the screen needs, and protects it if a wire gets hooked up backwards.", exact:"Pololu D36V28F5 (product 3782)", qty:"1", price:"$22", links:[["Pololu","https://www.pololu.com/product/3782"]]},
+  {id:"fuse", what:"Fuse holder + fuses", why:"So a wiring mistake blows a cheap fuse instead of hurting the truck.", exact:"Inline blade fuse holder, with 2 amp fuses", qty:"1", price:"$8", links:[["Amazon","https://www.amazon.com/s?k=inline+atc+fuse+holder+waterproof"]]},
+  {id:"tvs", what:"Surge protectors", why:"Tiny parts that soak up voltage spikes, like when the truck gets jump-started.", exact:"SMBJ24A TVS diode", qty:"2", price:"$1", links:[["DigiKey","https://www.digikey.com/en/products/result?keywords=SMBJ24A"]]},
+  {id:"opto", what:"Headlight sensor part", why:"Lets the screen dim itself when you turn the headlights on.", exact:"PC817 optocoupler", qty:"2", price:"$1", links:[["DigiKey","https://www.digikey.com/en/products/result?keywords=PC817"]]},
+  {id:"resistors", what:"Resistor kit", why:"A box of tiny parts. A couple of them let the screen read battery voltage.", exact:"1/4 watt resistor assortment", qty:"1", price:"$8", links:[["Amazon","https://www.amazon.com/s?k=resistor+kit+1%2F4w"]]},
+  {id:"oldclock", what:"A used factory clock", why:"Even a broken one is fine. We borrow its plug so the new screen plugs right into the dash with no wire cutting.", exact:"Clock from a 1996–2002 4Runner", qty:"1", price:"$15–30", links:[["eBay","https://www.ebay.com/sch/i.html?_nkw=1996-2002+4runner+dash+clock"]]},
+  {id:"plastic", what:"3D printer plastic for the case", why:"For printing the case that fits the dash. This kind won't warp in summer heat. Skip it if we use a print service.", exact:"ASA (or PETG) filament, 1.75 mm, black", qty:"1", price:"$25", links:[["Amazon","https://www.amazon.com/s?k=ASA+filament+1.75+black"]]},
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem("dash-parts") || "{}"); } catch (e) {}
+const row = p => `<li class="item${saved[p.id] ? " got" : ""}" data-id="${esc(p.id)}">
+  <input type="checkbox" aria-label="Got the ${esc(p.what)}" ${saved[p.id] ? "checked" : ""}>
+  <div><div class="what">${esc(p.what)}</div><div class="why">${esc(p.why)}</div>
+  <div class="exact">Exact item: ${esc(p.exact)}</div>${p.note ? `<div class="note">${esc(p.note)}</div>` : ""}</div>
+  <div class="right"><div class="price">${esc(p.price)}</div><div class="qty">Get ${esc(p.qty)}</div>
+  ${p.links.map(([n, u]) => `<a class="buy" href="${esc(u)}" target="_blank" rel="noopener">Buy at ${esc(n)}</a>`).join("")}</div></li>`;
+document.getElementById("now").innerHTML = NOW.map(row).join("");
+document.getElementById("later").innerHTML = LATER.map(row).join("");
+document.addEventListener("change", e => {
+  const li = e.target.closest("li.item"); if (!li) return;
+  li.classList.toggle("got", e.target.checked);
+  saved[li.dataset.id] = e.target.checked;
+  try { localStorage.setItem("dash-parts", JSON.stringify(saved)); } catch (err) {}
+});
+}
+</script>
+</body>
+</html>
