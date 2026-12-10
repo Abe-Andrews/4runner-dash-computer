@@ -1,0 +1,6 @@
+{
+  "name": "overcore",
+  "version": "0.1.0",
+  "description": "Portable dash-computer UI core (shared by the desktop simulator and the ESP32 firmware)",
+  "build": { "srcDir": ".", "includeDir": "." }
+}

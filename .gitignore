@@ -1,0 +1,11 @@
+# build output
+build/
+firmware/.pio/
+__pycache__/
+*.pyc
+.DS_Store
+
+# reference recording of someone else's reel - keep local only
+reference_video.MP4
+*.mp4
+*.MP4
