@@ -10,11 +10,11 @@ namespace oc {
 
 // ------------------------------------------------------------- sprites ----
 // Bailey, a cream Lab. O outline, W fur, C cream shade, T tan (ear edges, brows),
-// K eyes, N rosy nose, F freckles, L black collar, B light-blue paw tag, . clear
+// K eyes, N rosy nose, plus the famous nub on top of her head, F freckles, L black collar, B light-blue paw tag, . clear
 static const int DOG_W = 24, DOG_H = 24;
 static const char* const DOG[DOG_H] = {
-    "........................",
-    ".......OOOOOOOOOO.......",
+    "..........OWWO..........",  // her nub (the bump on top of her head)
+    ".......OOOOWWOOOO.......",
     "......OWWWWWWWWWWO......",
     "....OOWWWWWWWWWWWWOO....",
     "...OTCOWTTWWWWTTWOCTO...",
@@ -197,6 +197,8 @@ void Pet::update(uint32_t now, const VehicleData& d) {
 // ------------------------------------------------------------- drawing ----
 void Pet::drawDog(Canvas& c, int x, int y, uint32_t now, bool happy, bool sad, bool eyesClosed, bool duckInMouth, int s) {
     blit(c, DOG, DOG_W, DOG_H, x, y, s, false, dogColor);
+    c.fill(x + 11 * s, y, 2 * s, s / 2, OUTL);        // top edge of her nub (half a pixel down)
+    c.fill(x + 11 * s, y + s / 2, s, s / 2, CREAM);   // a little shading so it reads as a bump
     // tail
     bool wagFast = happy || anim_ == AN_PET;
     int phase = sad ? 0 : (int)((now / (wagFast ? 110 : 260)) % 2);
