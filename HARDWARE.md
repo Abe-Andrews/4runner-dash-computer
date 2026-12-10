@@ -1,5 +1,7 @@
 # Hardware: 3rd-gen 4Runner (1996–2002) dash computer
 
+> **Ready to buy?** [SHOPPING.md](SHOPPING.md) has every part with a link.
+
 The goal is a custom computer that drops into the factory clock opening, plugs into the
 factory clock connector, and uses one knob for input. Prices are rough (as of Dec 2026),
 so check them before you buy.

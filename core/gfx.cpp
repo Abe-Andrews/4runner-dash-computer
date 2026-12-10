@@ -1,6 +1,7 @@
 #include "gfx.h"
 #include "font5x7.h"
 
+#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -100,6 +101,21 @@ void Canvas::seg7(int x, int y, int w, int h, int t, int d, uint16_t on, uint16_
     };
     for (int i = 0; i < 7; ++i)
         fill(seg[i].x, seg[i].y, seg[i].w, seg[i].h, (m >> i) & 1 ? on : off);
+}
+
+void Canvas::poly(const int* xs, const int* ys, int n, uint16_t c, bool closed) {
+    for (int i = 0; i + 1 < n; ++i) line(xs[i], ys[i], xs[i + 1], ys[i + 1], c);
+    if (closed && n > 2) line(xs[n - 1], ys[n - 1], xs[0], ys[0], c);
+}
+
+void rotatePts(const float (*p)[2], int n, float ox, float oy, float deg, int* xs, int* ys) {
+    float a = deg * 3.14159265f / 180.0f, ca = cosf(a), sa = sinf(a);
+    for (int i = 0; i < n; ++i) {
+        float x = p[i][0] * ca - p[i][1] * sa;
+        float y = p[i][0] * sa + p[i][1] * ca;
+        xs[i] = (int)lroundf(ox + x);
+        ys[i] = (int)lroundf(oy - y);
+    }
 }
 
 void Canvas::dim(uint8_t level) {

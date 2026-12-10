@@ -3,6 +3,8 @@
 #include <math.h>
 #include <stdio.h>
 
+#include "sound.h"
+
 namespace oc {
 
 // Tunnel geometry: near frame fills the screen under the HUD, far frame is a
@@ -27,12 +29,7 @@ void WarpRun::lanePoint(int lane, float d, int& x, int& y) const {
     y = y1;
 }
 
-uint32_t WarpRun::rand32() {
-    seed_ ^= seed_ << 13; seed_ ^= seed_ >> 17; seed_ ^= seed_ << 5;
-    return seed_;
-}
-
-void WarpRun::begin(uint32_t now) {
+void WarpRun::begin(uint32_t now, const VehicleData&) {
     st_ = Title;
     stateT_ = last_ = now;
     seed_ ^= now * 2654435761u;
@@ -62,7 +59,7 @@ void WarpRun::press(uint32_t now) {
         break;
     case Playing:
         for (auto& s : shots_)
-            if (!s.on) { s = {true, lane_, 0.0f}; break; }
+            if (!s.on) { s = {true, lane_, 0.0f}; snd::shoot(); break; }
         break;
     case Over:
         if (now - stateT_ > 1000) { st_ = Title; stateT_ = now; }
@@ -72,7 +69,7 @@ void WarpRun::press(uint32_t now) {
     }
 }
 
-void WarpRun::update(uint32_t now) {
+void WarpRun::update(uint32_t now, const VehicleData&) {
     float dt = (now - last_) / 1000.0f;
     last_ = now;
     if (dt > 0.05f) dt = 0.05f;
@@ -103,6 +100,7 @@ void WarpRun::update(uint32_t now) {
             if (s.on && s.lane == e.lane && s.d >= e.d - 0.04f) {
                 s.on = e.on = false;
                 score_ += 100;
+                snd::boom();
                 break;
             }
         }
@@ -110,7 +108,9 @@ void WarpRun::update(uint32_t now) {
             e.on = false;
             if (e.lane == lane_) {
                 hitFlash_ = now;
+                snd::hurt();
                 if (--lives_ <= 0) {
+                    snd::lose();
                     st_ = Over;
                     stateT_ = now;
                     if (score_ > hi_) hi_ = score_;
@@ -139,6 +139,7 @@ void WarpRun::update(uint32_t now) {
         popupScore_ = 250 * level_;
         score_ += popupScore_;
         if (score_ > hi_) hi_ = score_;
+        snd::win();
         st_ = Clear;
         stateT_ = now;
     }
@@ -252,6 +253,18 @@ void WarpRun::draw(Canvas& c, uint32_t now) {
         if (blink) c.textCenter(160, 132, "PRESS", 1, col::amber);
         break;
     }
+}
+
+void WarpRun::drawIcon(Canvas& c, int cx, int cy) const {
+    for (int i = 0; i < 4; ++i) {
+        int w = 8 + i * 9, h = 6 + i * 6;
+        c.rect(cx - w, cy - h, 2 * w, 2 * h, i == 3 ? col::green : col::greenDim);
+    }
+    c.line(cx - 35, cy + 24, cx - 8, cy + 6, col::greenDim);
+    c.line(cx + 35, cy + 24, cx + 8, cy + 6, col::greenDim);
+    c.line(cx, cy + 10, cx - 6, cy + 20, col::yellow);
+    c.line(cx, cy + 10, cx + 6, cy + 20, col::yellow);
+    c.line(cx - 6, cy + 20, cx + 6, cy + 20, col::yellow);
 }
 
 }  // namespace oc

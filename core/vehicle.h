@@ -31,10 +31,13 @@ struct VehicleData {
     float outside_f;
     float baro_inhg;
     float altitude_ft;
+    float odometer_mi;    // firmware keeps its own odometer (GPS distance), user-settable
 
     // IMU (degrees, + pitch = nose up, + roll = passenger side down)
     float pitch_deg;
     float roll_deg;
+    float accel_long_g;   // + = accelerating
+    float accel_lat_g;    // + = turning right (pushed left)
 
     // GPS
     int32_t gps_fix;
@@ -47,6 +50,9 @@ struct VehicleData {
 
     // Factory clock harness
     int32_t headlights_on;  // illumination (TAIL) wire is hot -> dim the screen
+
+    // Two-letter US state from GPS, e.g. "WA" (empty if unknown)
+    char state[4];
 
     // Stored trouble codes, e.g. "P0171"
     int32_t dtc_count;

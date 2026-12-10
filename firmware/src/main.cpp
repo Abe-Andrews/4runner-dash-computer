@@ -7,6 +7,7 @@
 #include <Arduino.h>
 #define LGFX_USE_V1
 #include <LovyanGFX.hpp>
+#include <Preferences.h>
 
 #include "core_api.h"
 
@@ -22,6 +23,7 @@ static constexpr int PIN_ENC_B    = -1;  // TODO rotary encoder B
 static constexpr int PIN_ENC_SW   = -1;  // TODO encoder push switch (to GND)
 static constexpr int PIN_VBAT_ADC = -1;  // TODO +B through divider (e.g. 100k/22k) + TVS
 static constexpr int PIN_ILLUM    = -1;  // TODO clock-harness illumination wire via optocoupler
+static constexpr int PIN_SPEAKER  = -1;  // TODO speaker/amp input (or I2S, see playTones)
 
 // --------------------------------------------------------------- display ---
 class LGFX : public lgfx::LGFX_Device {
@@ -60,6 +62,41 @@ public:
 
 static LGFX lcd;
 static oc::VehicleData data;
+static Preferences prefs;
+
+// --------------------------------------------------------------- saving ----
+// Settings, high scores, records and the dog's stats live in NVS flash.
+static void loadSave() {
+    prefs.begin("dash", false);
+    int n = oc_persist_size();
+    uint8_t buf[256];
+    if (n <= (int)sizeof buf && prefs.getBytesLength("blob") == (size_t)n) {
+        prefs.getBytes("blob", buf, n);
+        oc_persist_set(buf, n);
+    }
+}
+
+static void saveIfDirty(uint32_t now) {
+    static uint32_t last = 0;
+    if (now - last < 30000 || !oc_persist_dirty()) return;  // at most every 30 s: spare the flash
+    last = now;
+    uint8_t buf[256];
+    oc_persist_get(buf);
+    prefs.putBytes("blob", buf, oc_persist_size());
+}
+
+// ---------------------------------------------------------------- sound ----
+// Simple non-blocking square-wave player using LEDC tone(). Swap for I2S if
+// the board's speaker sits behind an I2S amp.
+static void playTones(uint32_t now) {
+    static uint32_t busyUntil = 0;
+    if (PIN_SPEAKER < 0 || now < busyUntil) return;
+    uint16_t hz, ms;
+    if (!oc_sound_next(&hz, &ms)) { noTone(PIN_SPEAKER); return; }
+    if (hz) tone(PIN_SPEAKER, hz, ms);
+    else noTone(PIN_SPEAKER);
+    busyUntil = now + ms;
+}
 
 // ------------------------------------------------------------- encoder -----
 static volatile int encSteps = 0;
@@ -90,6 +127,7 @@ static void pollKnob(uint32_t now) {
 //   imu.cpp   - LSM6DSOX pitch/roll; baro.cpp - BMP390
 //   tpms.cpp  - passive BLE scan for tire sensor advertisements
 //   log.cpp   - 1 Hz CSV to microSD
+//   odo.cpp   - own odometer from GPS distance (also needs accel_* from the IMU)
 static void readSensors() {
     int raw = analogReadMilliVolts(PIN_VBAT_ADC);
     data.battery_v = raw / 1000.0f * (122.0f / 22.0f);  // matches a 100k/22k divider
@@ -113,6 +151,7 @@ void setup() {
     lcd.setSwapBytes(true);
     lcd.setBrightness(255);
     oc_init();
+    loadSave();
 }
 
 void loop() {
@@ -120,6 +159,8 @@ void loop() {
     pollKnob(now);
     readSensors();
     oc_tick(now, &data);
+    playTones(now);
+    saveIfDirty(now);
     lcd.pushImage(0, 0, oc_width(), oc_height(), oc_framebuffer());
     delay(1);  // ~30-40 fps at 80 MHz SPI
 }

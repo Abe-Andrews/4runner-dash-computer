@@ -27,6 +27,17 @@ int       oc_width(void);
 int       oc_height(void);
 int       oc_vehicle_data_size(void);  // sanity check for the ctypes mirror
 
+// Sound: pops the next queued tone. Returns 0 when the queue is empty.
+// hz == 0 means a rest. The host plays tones back to back.
+int       oc_sound_next(uint16_t* hz, uint16_t* ms);
+
+// Persistence: settings, high scores, records. The host stores the blob
+// (a file in the sim, NVS flash on the ESP32) and hands it back at boot.
+int       oc_persist_size(void);
+void      oc_persist_get(void* out);        // out must hold oc_persist_size() bytes
+int       oc_persist_set(const void* in, int size);  // 1 = loaded, 0 = rejected
+int       oc_persist_dirty(void);           // 1 if something changed since last get
+
 #ifdef __cplusplus
 }
 #endif
